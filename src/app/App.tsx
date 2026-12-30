@@ -1,8 +1,19 @@
+import { useEffect, useState } from 'react';
+import { type SignedInUser, watchUser } from '../data/auth.ts';
+import { SignInScreen } from './SignInScreen.tsx';
+import { TodayScreen } from './TodayScreen.tsx';
+
 export function App() {
-  return (
-    <main className="flex min-h-dvh flex-col items-center justify-center gap-2 bg-slate-900 p-6 text-center text-white">
-      <h1 className="text-4xl font-bold">Detaily</h1>
-      <p className="text-slate-300">Quotes, jobs and receipts for detailers.</p>
-    </main>
-  );
+  // undefined until we know whether someone is signed in
+  const [user, setUser] = useState<SignedInUser | null>();
+  useEffect(() => watchUser(setUser), []);
+
+  if (user === undefined) {
+    return (
+      <p role="status" className="p-6 text-center text-slate-600">
+        Loading…
+      </p>
+    );
+  }
+  return user ? <TodayScreen user={user} /> : <SignInScreen />;
 }
