@@ -16,6 +16,8 @@ npm run check
 
 `npm run dev` prints a local address to open. `npm run check` runs everything CI does: formatting, lint, types, tests and build.
 
+For the local database and deploy steps, see [docs/runbook.md](docs/runbook.md).
+
 ## Where things go
 
 | Folder     | What belongs there                                          |
