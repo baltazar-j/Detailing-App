@@ -1,0 +1,12 @@
+{
+  // src/core runs in the browser and in Supabase functions, so it is checked
+  // with no browser or Node types available.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/core.tsbuildinfo",
+    "lib": ["ES2023"],
+    "types": []
+  },
+  "include": ["src/core"],
+  "exclude": ["src/core/**/*.test.ts"]
+}
