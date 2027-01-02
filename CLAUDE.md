@@ -38,6 +38,8 @@ Git: `main` = prod, `dev` = integration, task branches like `s1-3-pricing-module
 - Slow phones: initial JS under about 200 KB compressed, code-split screens, no UI kit or animation library, photos about 250 KB plus a thumbnail of about 20 KB, lists load 20 rows at a time.
 - Never commit keys or passwords. Secrets live in Supabase and GitHub secret stores.
 - Every task is one 2-3 hour session: tests for business logic, docs updated in the same PR, conventional commits (feat:, fix:, docs:).
+- When a decision changes the stack, access, workflow or a task, update the "How We Build It" plan in the same PR.
+- Tests first: the `test-writer` agent writes failing tests, then the `builder` agent makes them pass without changing them.
 
 ## Build order
 Prep (P1-P5), then Stretch 1 (schema, pricing module, quote builder, public quote link), Stretch 2 (jobs, photos, paid, receipt, clients), Stretch 3 (install, polish, pilot, docs).
@@ -48,4 +50,4 @@ If time runs short, cut in this order: repeat-last-job, client history detail, c
 P1: accounts exist; confirm both developers can open Supabase and Cloudflare, and `CONTRIBUTING.md` isn't written.
 P2 done. P3: deployed; local Supabase still to be checked on the second laptop.
 P4: sign-in works online on one phone; the second developer still has to try it. P5 done.
-S1-1 done. Next: S1-2 (row rules), then S1-6 (data layer). S1-5 (app shell) can start any time.
+S1-1 and S1-2 built, waiting for review. Next: S1-3 (pricing module), then S1-6 (data layer). S1-5 (app shell) can start any time.
