@@ -628,7 +628,7 @@ select is(
     $$select concat_ws(', ', (select count(*) || ' sizes' from public.vehicle_sizes), (select count(*) || ' categories' from public.menu_categories),
       (select count(*) || ' packages' from public.packages), (select count(*) || ' prices' from public.package_prices),
       (select count(*) || ' add-ons' from public.add_ons))$$, 'Nora'),
-  '3 sizes, 4 categories, 3 packages, 6 prices, 13 add-ons', 'Nora''s new business starts with the default menu, and she can read it');
+  '3 sizes, 4 categories, 3 packages, 9 prices, 13 add-ons', 'Nora''s new business starts with the default menu, and she can read it');
 
 select is(
   pg_temp.answer_after('Nora', $$select public.create_business('Nora''s Detailing');
