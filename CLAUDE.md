@@ -47,5 +47,5 @@ If time runs short, cut in this order: repeat-last-job, client history detail, c
 ## Status
 P1: accounts exist; confirm both developers can open Supabase and Cloudflare, and `CONTRIBUTING.md` isn't written.
 P2 done. P3: deployed; local Supabase still to be checked on the second laptop.
-P4: sign-in works online on one phone; the code is in PR #4. P5: in progress.
-Next: S1-1 (database schema).
+P4: sign-in works online on one phone; the second developer still has to try it. P5 done.
+S1-1 done. Next: S1-2 (row rules), then S1-6 (data layer). S1-5 (app shell) can start any time.
