@@ -1,0 +1,11 @@
+{
+  "name": "detaily",
+  "compatibility_date": "2026-12-01",
+  // Gives each branch its own address. Off by default, so keep this here.
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    // Every address loads the app, which then picks the screen.
+    "not_found_handling": "single-page-application",
+  },
+}

@@ -10,6 +10,7 @@ Needs Node 22.12 or newer (CI uses the version in `.nvmrc`).
 git clone https://github.com/baltazar-j/Detailing-App.git
 cd Detailing-App
 npm install
+cp .env.example .env.local
 npm run dev
 npm run check
 ```
@@ -17,6 +18,10 @@ npm run check
 `npm run dev` prints a local address to open. `npm run check` runs everything CI does: formatting, lint, types, tests and build.
 
 For the local database and deploy steps, see [docs/runbook.md](docs/runbook.md).
+
+## Sign-in
+
+People sign in with an emailed link, with no password. The code is in `src/data/auth.ts`. The app needs the settings in `.env.local`; the runbook explains how to fill them in. Local sign-in emails aren't really sent. They land in the inbox at http://127.0.0.1:54324.
 
 ## Where things go
 

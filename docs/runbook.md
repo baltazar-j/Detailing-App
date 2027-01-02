@@ -22,22 +22,34 @@ Copy the publishable key from `supabase status` into `.env.local`. The first sta
 
 ## Deploy the app
 
-Cloudflare Pages builds from GitHub. Set it up once, from the account that owns the project:
+Cloudflare builds from GitHub and serves the app as a Worker with static files, set up in `wrangler.jsonc`.
 
-1. In the Cloudflare dashboard, create a Pages project and connect this GitHub repo.
-2. Use these settings:
+In the Cloudflare dashboard, open the `detaily` Worker, then **Settings → Builds**. It has two tabs, and each keeps its own settings:
 
-   | Setting                | Value           |
-   | ---------------------- | --------------- |
-   | Production branch      | `main`          |
-   | Build command          | `npm run build` |
-   | Build output directory | `dist`          |
+| Setting                   | Production tab                                          | Previews Base tab      |
+| ------------------------- | ------------------------------------------------------- | ---------------------- |
+| Used for                  | `main`, the live app                                    | Every other branch     |
+| Build command             | `npm run build`                                         | `npm run build`        |
+| Deploy or preview command | `npx wrangler deploy`                                   | `npx wrangler preview` |
+| API token                 | A working Workers Builds token                          | The same token         |
+| Variables                 | `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` | The same two names     |
 
-3. Deploy, then open the address on both phones.
+Preview addresses are open to anyone with the link, so the Previews Base tab must always point at the `dev` Supabase project. The Production tab points at `dev` for now too. Switch it to the real project before any real business signs up.
 
-After that, a push to `main` updates the live app. Pushes to other branches get their own preview address.
+A build without both variables fails on purpose, because the app can't start without them. They are read during the build, so start a new build after changing one. **Retry build** rebuilds the same branch as before.
 
 If a build uses the wrong Node version, set the `NODE_VERSION` build variable to the version in `.nvmrc`.
+
+## Sign-in on a hosted Supabase project
+
+In the Supabase dashboard, under **Authentication → URL Configuration**:
+
+- **Site URL:** the live app address.
+- **Redirect URLs:** every other address people sign in from, such as preview addresses.
+
+A sign-in link sent from an address that isn't listed opens the Site URL instead.
+
+Supabase's built-in email only delivers to members of the project's organization and allows a few emails an hour. Set up our own email sender before the pilot.
 
 ## Keys
 
