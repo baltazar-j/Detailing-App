@@ -656,11 +656,10 @@ select results_eq($$
   order by p.name collate "C", s.position
 $$, $$
   values
-    ('Exterior Detail', 1, 22900, 120), ('Exterior Detail', 2, 27900, 150), ('Exterior Detail', 3, 32900, 180),
-    ('Signature Detail', 1, 32900, 180), ('Signature Detail', 2, 37900, 210), ('Signature Detail', 3, 41900, 260),
-    ('Supreme Detail', 1, 57900, 300), ('Supreme Detail', 2, 67900, 330), ('Supreme Detail', 3, 77900, 360)
+    ('Interior & Exterior Detail', 1, 32900, 180), ('Interior & Exterior Detail', 2, 37900, 210), ('Interior & Exterior Detail', 3, 41900, 260),
+    ('Wash & Clay Bar Treatment', 1, 22900, 120), ('Wash & Clay Bar Treatment', 2, 27900, 150), ('Wash & Clay Bar Treatment', 3, 32900, 180)
 $$,
-  'The default packages have the right price and duration for every size');
+  'The default packages have the right prices and durations, and Interior Deep Clean is not priced yet');
 
 select results_eq($$
   select a.name::text, a.price_type::text, a.price_cents
@@ -709,9 +708,8 @@ select results_eq($$
   order by p.name collate "C", s.position
 $$, $$
   values
-    ('Exterior Detail', 1, 22900, 120), ('Exterior Detail', 2, 27900, 150), ('Exterior Detail', 3, 32900, 180),
-    ('Signature Detail', 1, 32900, 180), ('Signature Detail', 2, 37900, 210), ('Signature Detail', 3, 41900, 260),
-    ('Supreme Detail', 1, 57900, 300), ('Supreme Detail', 2, 67900, 330), ('Supreme Detail', 3, 77900, 360)
+    ('Interior & Exterior Detail', 1, 32900, 180), ('Interior & Exterior Detail', 2, 37900, 210), ('Interior & Exterior Detail', 3, 41900, 260),
+    ('Wash & Clay Bar Treatment', 1, 22900, 120), ('Wash & Clay Bar Treatment', 2, 27900, 150), ('Wash & Clay Bar Treatment', 3, 32900, 180)
 $$,
   'One business''s edits do not change another business''s packages');
 
@@ -754,9 +752,8 @@ select results_eq($$
   order by p.name collate "C", s.position
 $$, $$
   values
-    ('Exterior Detail', 1, 22900, 120), ('Exterior Detail', 2, 27900, 150), ('Exterior Detail', 3, 32900, 180),
-    ('Signature Detail', 1, 32900, 180), ('Signature Detail', 2, 37900, 210), ('Signature Detail', 3, 41900, 260),
-    ('Supreme Detail', 1, 57900, 300), ('Supreme Detail', 2, 67900, 330), ('Supreme Detail', 3, 77900, 360)
+    ('Interior & Exterior Detail', 1, 32900, 180), ('Interior & Exterior Detail', 2, 37900, 210), ('Interior & Exterior Detail', 3, 41900, 260),
+    ('Wash & Clay Bar Treatment', 1, 22900, 120), ('Wash & Clay Bar Treatment', 2, 27900, 150), ('Wash & Clay Bar Treatment', 3, 32900, 180)
 $$,
   'A business that joins later still gets the original default packages');
 
@@ -795,7 +792,7 @@ $$, '23503', null,
 -- Coastal charges 5% tax. Its client has a Highlander, size SUV / Small Truck.
 update public.businesses set tax_rate_millipercent = 5000 where id = 'cccccccc-0000-4000-8000-000000000000';
 update public.packages set description = 'Our most popular detail', included_lines = array['Hand wash', 'Interior vacuum', 'Windows']
-where business_id = 'cccccccc-0000-4000-8000-000000000000' and name = 'Signature Detail';
+where business_id = 'cccccccc-0000-4000-8000-000000000000' and name = 'Interior & Exterior Detail';
 insert into public.clients (id, business_id, phone, name) values ('cccccccc-0006-4000-8000-000000000001', 'cccccccc-0000-4000-8000-000000000000', '+16045550199', 'Priya');
 insert into public.vehicles (id, business_id, client_id, description, vehicle_size_id)
 select 'cccccccc-0007-4000-8000-000000000001', 'cccccccc-0000-4000-8000-000000000000', 'cccccccc-0006-4000-8000-000000000001', '2021 Toyota Highlander, grey', id
@@ -803,7 +800,7 @@ from public.vehicle_sizes where business_id = 'cccccccc-0000-4000-8000-000000000
 insert into public.quotes (id, business_id, client_id, vehicle_id) values ('cccccccc-0008-4000-8000-000000000001', 'cccccccc-0000-4000-8000-000000000000', 'cccccccc-0006-4000-8000-000000000001', 'cccccccc-0007-4000-8000-000000000001');
 
 -- By hand, version 1:
---   Signature Detail, $379 on the menu, edited to $359    35900   210 min
+--   Interior & Exterior Detail, $379 on the menu, edited to $359    35900   210 min
 --   Leather ceramic coating, 4 seats at $50               20000    60 min
 --   Heavy dirt, starts at $50, final price $120           12000    30 min
 --   Custom line: remove tree sap, $45.50                   4550    15 min
@@ -833,7 +830,7 @@ select lives_ok($$
   from public.packages p
   join public.package_prices pp on pp.package_id = p.id
   join public.vehicle_sizes s on s.id = pp.vehicle_size_id
-  where p.business_id = 'cccccccc-0000-4000-8000-000000000000' and p.name = 'Signature Detail' and s.position = 2;
+  where p.business_id = 'cccccccc-0000-4000-8000-000000000000' and p.name = 'Interior & Exterior Detail' and s.position = 2;
   insert into public.quote_lines (id, business_id, quote_version_id, kind, add_on_id, name, included_lines,
     menu_price_cents, unit_price_cents, quantity, unit_name, line_total_cents, duration_minutes, sort_order)
   select 'cccccccc-0010-4000-8000-000000000002', 'cccccccc-0000-4000-8000-000000000000', 'cccccccc-0009-4000-8000-000000000001', 'add_on', id, name, '{}', price_cents, 5000, 4, unit_name, 20000, 60, 2
@@ -853,7 +850,7 @@ select results_eq($$
   from public.quote_lines where quote_version_id = 'cccccccc-0009-4000-8000-000000000001' order by sort_order
 $$, $$
   values
-    ('Signature Detail', 37900, 35900, 1, 35900),
+    ('Interior & Exterior Detail', 37900, 35900, 1, 35900),
     ('Leather ceramic coating', 5000, 5000, 4, 20000),
     ('Excessive dirt / heavy soil', 5000, 12000, 1, 12000),
     ('Remove tree sap', null, 4550, 1, 4550)
@@ -920,7 +917,7 @@ create temporary table quote_before_edits as select (select jsonb_build_object(
 
 select lives_ok($$
   update public.packages set name = 'Gold Detail', description = 'New text', included_lines = array['Wash only'], archived_at = now()
-  where business_id = 'cccccccc-0000-4000-8000-000000000000' and name = 'Signature Detail';
+  where business_id = 'cccccccc-0000-4000-8000-000000000000' and name = 'Interior & Exterior Detail';
   update public.package_prices set price_cents = price_cents + 5000, duration_minutes = duration_minutes + 60 where business_id = 'cccccccc-0000-4000-8000-000000000000';
   update public.add_ons set name = name || ' (old)', price_cents = price_cents + 1000, duration_minutes = 90, archived_at = now() where business_id = 'cccccccc-0000-4000-8000-000000000000';
   update public.add_ons set unit_name = 'row' where business_id = 'cccccccc-0000-4000-8000-000000000000' and price_type = 'per_unit';
@@ -945,7 +942,7 @@ select results_eq($$
   join public.quote_versions v on v.id = l.quote_version_id
   where l.id = 'cccccccc-0010-4000-8000-000000000001'
 $$, $$
-  values ('Signature Detail', 'Our most popular detail', array['Hand wash', 'Interior vacuum', 'Windows'], 210,
+  values ('Interior & Exterior Detail', 'Our most popular detail', array['Hand wash', 'Interior vacuum', 'Windows'], 210,
     'SUV / Small Truck', '2021 Toyota Highlander, grey')
 $$,
   'The sent quote still shows the original package, description, included lines, time and size');

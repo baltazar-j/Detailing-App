@@ -9,25 +9,28 @@ insert into public.businesses (id, name) values
 -- The default menu
 select lives_ok($$select public.load_default_menu(id) from public.businesses$$, 'two businesses can each load the default menu');
 select results_eq(
-  $$select p.name, array_agg(pp.price_cents order by s.position), array_agg(pp.duration_minutes order by s.position)
-    from public.packages p
-    join public.package_prices pp on pp.package_id = p.id
-    join public.vehicle_sizes s on s.id = pp.vehicle_size_id
-    where p.business_id = 'a0000000-0000-0000-0000-000000000000'
-    group by p.id order by p.sort_order$$,
-  $$values ('Exterior Detail', array[22900, 27900, 32900], array[120, 150, 180]),
-           ('Signature Detail', array[32900, 37900, 41900], array[180, 210, 260]),
-           ('Supreme Detail', array[57900, 67900, 77900], array[300, 330, 360])$$,
-  'the default packages have a price and duration for every size');
+  $$select c.name, p.name, array_agg(pp.price_cents order by s.position), array_agg(pp.duration_minutes order by s.position)
+    from public.menu_categories c
+    left join public.packages p on p.category_id = c.id
+    left join public.package_prices pp on pp.package_id = p.id
+    left join public.vehicle_sizes s on s.id = pp.vehicle_size_id
+    where c.business_id = 'a0000000-0000-0000-0000-000000000000'
+    group by c.id, p.id order by c.sort_order$$,
+  $$values ('Interior', 'Interior Deep Clean', array[null::integer], array[null::integer]),
+           ('Exterior', 'Wash & Clay Bar Treatment', array[22900, 27900, 32900], array[120, 150, 180]),
+           ('Interior & Exterior', 'Interior & Exterior Detail', array[32900, 37900, 41900], array[180, 210, 260]),
+           ('Add-ons', null, array[null::integer], array[null::integer])$$,
+  'each default category has the right package, and Interior Deep Clean is not priced yet');
 select results_eq(
   $$select price_type::text, count(*), sum(price_cents) from public.add_ons where business_id = 'a0000000-0000-0000-0000-000000000000' group by price_type order by price_type$$,
   $$values ('fixed', 10::bigint, 64700::bigint), ('per_unit', 1::bigint, 5000::bigint), ('starting_at', 2::bigint, 15000::bigint)$$,
   'the default add-ons have the right prices and price types');
 select results_eq(
-  $$select name, included_lines from public.packages where business_id = 'a0000000-0000-0000-0000-000000000000' and name in ('Exterior Detail', 'Signature Detail') order by name$$,
+  $$select name, included_lines from public.packages where business_id = 'a0000000-0000-0000-0000-000000000000' order by name collate "C"$$,
   $$values
-    ('Exterior Detail', array['Foam pre-soak and hand wash; wheels, tires and wheel wells', 'Bug, road grime, iron and fallout removal', 'Clay bar paint decontamination', 'Exterior glass, trim and tire dressing', 'Premium paint sealant and final inspection']),
-    ('Signature Detail', array['Thorough interior vacuum, seats, mats and trunk', 'Dash, console, panels, vents, cracks and crevices', 'Interior trim protected; interior glass cleaned', 'Foam wash, detailed wheels, tires and wheel wells', 'Bug and grime removal, premium paint sealant and tire dressing', 'Steam cleaning, extraction, heavy stains and excessive pet hair cost extra'])$$,
+    ('Interior & Exterior Detail', array['Thorough interior vacuum, seats, mats and trunk', 'Dash, console, panels, vents, cracks and crevices', 'Interior trim protected; interior glass cleaned', 'Foam wash, detailed wheels, tires and wheel wells', 'Bug and grime removal, premium paint sealant and tire dressing', 'Steam cleaning, extraction, heavy stains and excessive pet hair cost extra']),
+    ('Interior Deep Clean', array['Thorough vacuum, floor mats, seats and interior surfaces', 'Dash, console, door panels and interior glass', 'Full steam cleaning', 'Detailed cracks, crevices and high-touch areas', 'Deeper mat cleaning and spot treatment of minor stains']),
+    ('Wash & Clay Bar Treatment', array['Foam pre-soak and hand wash; wheels, tires and wheel wells', 'Bug, road grime, iron and fallout removal', 'Clay bar paint decontamination', 'Exterior glass, trim and tire dressing', 'Premium paint sealant and final inspection'])$$,
   'the default packages say what''s included');
 select throws_ok($$select public.load_default_menu('a0000000-0000-0000-0000-000000000000')$$, '23505', null, 'the default menu can''t be loaded twice');
 select ok(not has_function_privilege('anon', 'public.load_default_menu(uuid)', 'execute'), 'signed-out visitors can''t load a menu');

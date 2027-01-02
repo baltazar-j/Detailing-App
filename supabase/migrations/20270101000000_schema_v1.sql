@@ -253,7 +253,9 @@ security invoker
 set search_path = ''
 as $$
 declare
-  packages_category uuid;
+  interior uuid;
+  exterior uuid;
+  both_sides uuid;
   add_ons_category uuid;
 begin
   insert into public.vehicle_sizes (business_id, name, position) values
@@ -262,44 +264,51 @@ begin
     (target_business_id, '7-Seater SUV / Large Truck / Minivan', 3);
 
   insert into public.menu_categories (business_id, name, sort_order)
-    values (target_business_id, 'Packages', 1) returning id into packages_category;
+    values (target_business_id, 'Interior', 1) returning id into interior;
   insert into public.menu_categories (business_id, name, sort_order)
-    values (target_business_id, 'Add-ons', 2) returning id into add_ons_category;
+    values (target_business_id, 'Exterior', 2) returning id into exterior;
+  insert into public.menu_categories (business_id, name, sort_order)
+    values (target_business_id, 'Interior & Exterior', 3) returning id into both_sides;
+  insert into public.menu_categories (business_id, name, sort_order)
+    values (target_business_id, 'Add-ons', 4) returning id into add_ons_category;
 
-  insert into public.packages (business_id, category_id, name, included_lines, sort_order) values
-    (target_business_id, packages_category, 'Exterior Detail', array[
+  insert into public.packages (business_id, category_id, name, included_lines) values
+    (target_business_id, interior, 'Interior Deep Clean', array[
+      'Thorough vacuum, floor mats, seats and interior surfaces',
+      'Dash, console, door panels and interior glass',
+      'Full steam cleaning',
+      'Detailed cracks, crevices and high-touch areas',
+      'Deeper mat cleaning and spot treatment of minor stains'
+    ]),
+    (target_business_id, exterior, 'Wash & Clay Bar Treatment', array[
       'Foam pre-soak and hand wash; wheels, tires and wheel wells',
       'Bug, road grime, iron and fallout removal',
       'Clay bar paint decontamination',
       'Exterior glass, trim and tire dressing',
       'Premium paint sealant and final inspection'
-    ], 1),
-    (target_business_id, packages_category, 'Signature Detail', array[
+    ]),
+    (target_business_id, both_sides, 'Interior & Exterior Detail', array[
       'Thorough interior vacuum, seats, mats and trunk',
       'Dash, console, panels, vents, cracks and crevices',
       'Interior trim protected; interior glass cleaned',
       'Foam wash, detailed wheels, tires and wheel wells',
       'Bug and grime removal, premium paint sealant and tire dressing',
       'Steam cleaning, extraction, heavy stains and excessive pet hair cost extra'
-    ], 2),
-    (target_business_id, packages_category, 'Supreme Detail', '{}', 3);
+    ]);
 
+  -- Interior Deep Clean has no prices yet, so each business sets its own.
   insert into public.package_prices
     (business_id, package_id, vehicle_size_id, price_cents, duration_minutes)
   select target_business_id, p.id, s.id, v.price_cents, v.duration_minutes
   from (values
-    ('Exterior Detail', 1, 22900, 120),
-    ('Exterior Detail', 2, 27900, 150),
-    ('Exterior Detail', 3, 32900, 180),
-    ('Signature Detail', 1, 32900, 180),
-    ('Signature Detail', 2, 37900, 210),
-    ('Signature Detail', 3, 41900, 260),
-    ('Supreme Detail', 1, 57900, 300),
-    ('Supreme Detail', 2, 67900, 330),
-    ('Supreme Detail', 3, 77900, 360)
-  ) as v (package_name, size_position, price_cents, duration_minutes)
-  join public.packages p
-    on p.category_id = packages_category and p.name = v.package_name
+    (exterior, 1, 22900, 120),
+    (exterior, 2, 27900, 150),
+    (exterior, 3, 32900, 180),
+    (both_sides, 1, 32900, 180),
+    (both_sides, 2, 37900, 210),
+    (both_sides, 3, 41900, 260)
+  ) as v (category_id, size_position, price_cents, duration_minutes)
+  join public.packages p on p.category_id = v.category_id
   join public.vehicle_sizes s
     on s.business_id = target_business_id and s.position = v.size_position;
 
@@ -353,7 +362,7 @@ comment on table public.package_prices is 'Price and duration of a package for o
 comment on column public.package_prices.price_cents is 'Whole cents.';
 
 comment on table public.add_ons is 'Extras the detailer can add to a quote, including heavy dirt and pet hair.';
-comment on column public.add_ons.price_type is 'fixed: the price as is. starting_at: a minimum, and the detailer sets the final price. per_unit: the price for one unit.';
+comment on column public.add_ons.price_type is 'fixed: the price as is. starting_at: the usual lowest price. The detailer sets the final price, and can type a lower one. per_unit: the price for one unit.';
 comment on column public.add_ons.price_cents is 'Whole cents. For per_unit, the price of one unit.';
 comment on column public.add_ons.unit_name is 'What is counted, for example "seat". Only for per_unit.';
 comment on column public.add_ons.duration_minutes is 'Optional. For per_unit, the time for one unit.';
