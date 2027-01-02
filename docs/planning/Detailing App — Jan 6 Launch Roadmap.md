@@ -17,8 +17,8 @@ Ten features are vital because without any one of them a detailer can't finish a
 | # | Feature | What it means at launch | Why vital |
 | --- | --- | --- | --- |
 | 1 | Sign-in and business setup | Magic-link login; business name, phone, e-Transfer email, tax rate (0% allowed) | No users without it |
-| 2 | Editable price catalog | Packages, add-ons and condition levels, pre-loaded with a detailing starter set | Operators change prices constantly |
-| 3 | Quote builder | Client by phone, vehicle, package, condition level, add-ons, editable price on every line, discount or extra charge, live total | The core task; must be fast on a phone |
+| 2 | Editable price catalog | Packages and add-ons in categories, with prices and durations, pre-loaded with a default menu | Operators change prices constantly |
+| 3 | Quote builder | Client by phone, vehicle, package, add-ons, custom lines, editable price on every line, discount or extra charge, live total | The core task; must be fast on a phone |
 | 4 | Public quote link with Approve | Customer opens a link, sees the itemized quote, taps Approve, sees e-Transfer instructions | Replaces approvals buried in text threads |
 | 5 | Edit quote on site | Change the quote when the car is worse than described; old version kept; customer re-approves or operator marks "approved verbally" | Condition rarely matches the text description |
 | 6 | Jobs and Today screen | Pick date and time, today and upcoming lists, status from scheduled to paid, Navigate and "On my way" text buttons | Runs the working day |
@@ -58,12 +58,11 @@ At the midpoint we compare hours spent with this plan and cut from the list in t
 
 ## Pricing: a starting point the operator can overwrite
 
-The app builds a starting quote from the catalog, and the operator can change any price on it. Operators judge how deep a clean will be, so the condition level is a pick, not a calculation.
+The app builds a starting quote from the catalog, and the operator can change any price on it. Heavy dirt and pet hair are add-ons, so there are no condition levels.
 
-1. **Package.** The base service, priced by vehicle size.
-2. **Condition level.** The operator's call on how deep the clean is (for example light, standard, heavy). Each level adds a set amount or a percentage from the catalog.
-3. **Add-ons.** Optional lines the customer can switch on or off on the quote link.
-4. **Manual changes.** Every line price is editable, and one adjustment at the end can be a discount or an extra charge.
+1. **Package.** The base service, with a price and duration for each vehicle size.
+2. **Add-ons.** Extras only the operator can add, while quoting or on the job. A price is fixed, "starting at" (the operator sets the final price), or per unit, such as per seat.
+3. **Manual changes.** The operator can add custom lines. Every line price is editable, and one adjustment at the end can be a discount or an extra charge.
 
 Three rules keep it trustworthy. Money is stored in whole cents. A sent quote keeps the prices it was sent with, so changing the catalog later never rewrites old quotes. An on-site change creates a new quote version and leaves the old one in the history.
 
@@ -104,7 +103,7 @@ The main risk is time: build hours are limited, so each risk below has a plan th
 These decide scope or pricing; the plan above assumes the answer marked first where one is given.
 
 - [ ] **Quote sharing.** Is a public link with an Approve button right for launch, or do your detailers just want to text a quote summary? (Plan assumes the link.)
-- [ ] **Condition levels.** Does your friend use set tiers (light, standard, heavy) with set prices, or type a price each time? (Plan assumes tiers the operator can overwrite.)
+- [x] **Condition levels.** Decided: none. Heavy dirt and pet hair are add-ons. See `docs/decisions/0005-menu-and-quotes.md`.
 - [x] **Vehicle size.** Decided: yes, and each business edits its own list of sizes. See `docs/decisions/0004-vehicle-sizes.md`.
 - [ ] **Architecture.** Keep a small shared pricing module with tests and one small API for the public quote page, and skip the full monorepo, generated docs and changelog until after launch? (Plan assumes yes.)
 - [ ] **Price list.** Can your friend share a real price list and 3 past quotes by Dec 12?

@@ -126,21 +126,21 @@ Thirteen sessions take you from an empty database to a quote sent from one phone
 
 | ID | Task | Who | Done when | Docs |
 | --- | --- | --- | --- | --- |
-| S1-1 | Database schema v1: businesses, memberships, catalog items, clients, vehicles, quotes, quote versions, quote lines; money in whole cents; phone numbers in one format | Pair | Migration applies on a fresh local database | `COMMENT ON COLUMN` notes, `docs/database.md` |
+| S1-1 | Database schema v1: businesses, memberships, menu (sizes, categories, packages, add-ons), clients, vehicles, quotes, quote versions, quote lines; money in whole cents; phone numbers in one format | Pair | Migration applies on a fresh local database | `COMMENT ON COLUMN` notes, `docs/database.md` |
 | S1-2 | Row rules on every table through memberships, plus an automated cross-business test | Dev A | Test proves business A can't read business B | Access section of `docs/database.md` |
-| S1-3 | Pricing module v1: package price by vehicle size, condition tier, add-ons, per-line price override, discount or extra charge at the end, all in cents | Dev A | At least 10 table-driven tests pass; a short script prints a quote for a dog-hair SUV | `docs/pricing.md`, TSDoc, plain-English test names |
+| S1-3 | Pricing module v1: package price and duration by vehicle size, add-ons (fixed, starting at, per unit), custom lines, per-line price override, discount or extra charge at the end, all in cents | Dev A | At least 10 table-driven tests pass; a short script prints a quote for a dog-hair SUV | `docs/pricing.md`, TSDoc, plain-English test names |
 | S1-4 | Pricing module v2: rounding rule choice, optional tax, a snapshot function for sent quotes | Dev A | A test shows a later catalog change leaves a sent quote unchanged | Update `docs/pricing.md` |
 | S1-5 | App shell: routes, bottom tabs, loading, empty and error states, code splitting per screen, build size report | Dev B | Tabs work on a phone and CI prints the bundle size | `docs/ui.md` |
 | S1-6 | Data layer: the only place the app talks to Supabase (lint rule enforces it), plus a seed so `supabase db reset` loads a demo business, the starter catalog and 5 clients | Dev A | A fresh checkout shows demo data | Quick-start section of `README.md` |
 | S1-7 | Onboarding screen: business name, phone, e-Transfer email, optional tax; creates the business and membership and loads the starter catalog | Dev B | A new sign-up lands on Today with a starter catalog | Preset format in `docs/database.md` |
-| S1-8 | Catalog screen: the business's own vehicle sizes, packages priced by size, condition tiers, add-ons, all editable | Dev B | Editing a price shows up in the next new quote | Add screen notes to `docs/ui.md` |
+| S1-8 | Catalog screen: the business's own vehicle sizes, categories, packages with a price, duration and "What's included" list, add-ons, all editable | Dev B | Editing a price shows up in the next new quote | Add screen notes to `docs/ui.md` |
 | S1-9 | Quote builder, part 1: find or create a client by phone, vehicle and size, package, live total from the pricing module | Dev B | Picking a package updates the total on a phone | Update `docs/ui.md` |
-| S1-10 | Quote builder, part 2: condition tier, add-ons, edit any line price, discount or extra charge, sticky total, save draft | Dev B | A quote with an overridden price saves and reloads with the same total | Update `docs/ui.md` |
+| S1-10 | Quote builder, part 2: add-ons, custom lines, edit any line price, discount or extra charge, sticky total, save draft | Dev B | A quote with an overridden price saves and reloads with the same total | Update `docs/ui.md` |
 | S1-11 | Send-quote route: the server recalculates with the same pricing module, saves a quote version, creates a long random link token and returns the link | Dev A | Calling it returns a link and a stored version whose total matches the phone's | `docs/api.md` |
-| S1-12 | Public quote page: itemized invoice-style view and one-line summary view, add-on toggles with live total | Dev B | The link opens on a second phone without logging in | Update `docs/ui.md` |
-| S1-13 | Approve route: recalculate with the add-ons the customer chose, lock that version, rate limit, reject bad tokens | Dev A | Approving on phone B shows Approved on phone A, with matching totals in cents | Update `docs/api.md` |
+| S1-12 | Public quote page: itemized invoice-style view and one-line summary view | Dev B | The link opens on a second phone without logging in | Update `docs/ui.md` |
+| S1-13 | Approve route: recalculate, lock that version, rate limit, reject bad tokens | Dev A | Approving on phone B shows Approved on phone A, with matching totals in cents | Update `docs/api.md` |
 
-**Gate:** send a quote from one phone, toggle an add-on and approve it on another, and see Approved on the first. Write the result in `docs/dev-log.md`.
+**Gate:** send a quote from one phone, approve it on another, and see Approved on the first. Write the result in `docs/dev-log.md`.
 
 ## Stretch 2 tasks
 
