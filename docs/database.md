@@ -37,7 +37,7 @@ Why it's built this way: [vehicle sizes](decisions/0004-vehicle-sizes.md), [menu
 - `package_prices` holds the price and duration for each package and size. **No row means not priced yet**, so the app must ask for a price before quoting. The database rejects $0.
 - An add-on's `price_type` is one of:
   - `fixed`: the price as is.
-  - `starting_at`: a minimum. The app must ask the detailer for the final price.
+  - `starting_at`: the usual lowest price. The app must ask the detailer for the final price. They can go lower by typing a price, never by tapping.
   - `per_unit`: the price for one unit, such as a seat. Its duration is also for one unit.
 - Hide sizes, categories, packages and add-ons by setting `archived_at`. Hiding a category hides everything in it. The database refuses to delete a package, add-on or size that a quote uses.
 
