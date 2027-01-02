@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { STARTER_CATALOG } from './starter-catalog.ts';
 
-const { packages, conditionTiers, addOns } = STARTER_CATALOG;
+const { vehicleSizes, packages, conditionTiers, addOns } = STARTER_CATALOG;
 
 test('every starter price is whole cents and not negative', () => {
   const prices = [
@@ -11,6 +11,12 @@ test('every starter price is whole cents and not negative', () => {
   ];
   for (const price of prices) {
     expect(Number.isSafeInteger(price) && price >= 0).toBe(true);
+  }
+});
+
+test('every package has a price for every starter size', () => {
+  for (const item of packages) {
+    expect(Object.keys(item.priceBySize)).toEqual(vehicleSizes);
   }
 });
 

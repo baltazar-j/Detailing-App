@@ -1,11 +1,9 @@
 import type { Cents } from './money.ts';
 
-export const SIZE_CLASSES = ['sedan', 'suv', 'truck'] as const;
-export type SizeClass = (typeof SIZE_CLASSES)[number];
-
 export interface CatalogPackage {
   name: string;
-  priceBySize: Record<SizeClass, Cents>;
+  /** Keyed by the names in `vehicleSizes`. */
+  priceBySize: Record<string, Cents>;
 }
 
 /** A condition tier or an add-on: a set amount added to the package price. */
@@ -14,29 +12,31 @@ export interface CatalogExtra {
   price: Cents;
 }
 
-export interface Catalog {
+export interface StarterCatalog {
+  vehicleSizes: string[];
   packages: CatalogPackage[];
   conditionTiers: CatalogExtra[];
   addOns: CatalogExtra[];
 }
 
 /**
- * Loaded for a new business, which can then edit every price.
+ * Loaded for a new business, which can then edit every size and price.
  * These are placeholder prices, not taken from a real detailer.
  */
-export const STARTER_CATALOG: Catalog = {
+export const STARTER_CATALOG: StarterCatalog = {
+  vehicleSizes: ['Sedan', 'SUV', 'Truck'],
   packages: [
     {
       name: 'Exterior wash',
-      priceBySize: { sedan: 6000, suv: 8000, truck: 9000 },
+      priceBySize: { Sedan: 6000, SUV: 8000, Truck: 9000 },
     },
     {
       name: 'Interior detail',
-      priceBySize: { sedan: 15000, suv: 18000, truck: 20000 },
+      priceBySize: { Sedan: 15000, SUV: 18000, Truck: 20000 },
     },
     {
       name: 'Full detail',
-      priceBySize: { sedan: 20000, suv: 25000, truck: 27500 },
+      priceBySize: { Sedan: 20000, SUV: 25000, Truck: 27500 },
     },
   ],
   conditionTiers: [
