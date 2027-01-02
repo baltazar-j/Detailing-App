@@ -164,7 +164,7 @@ Eleven sessions turn an approved quote into a finished, paid job with photos and
 
 ## Stretch 3 tasks
 
-Five sessions make the app installable, safe to hand to a stranger and tested by real detailers; a sixth is a stretch.
+Six sessions make the app installable, safe to hand to a stranger and tested by real detailers; S3-6 is a stretch. S3-7 was added in January 2027 and must be done before the pilot in S3-4.
 
 | ID | Task | Who | Done when | Docs |
 | --- | --- | --- | --- | --- |
@@ -174,6 +174,7 @@ Five sessions make the app installable, safe to hand to a stranger and tested by
 | S3-4 | Demo business with sample data, pilot kit for 1-3 detailers, feedback log | Pair | Pilot users can sign in and finish a job without help | `docs/feedback.md` |
 | S3-5 | Docs pass: README screenshots, decision records brought up to date, one-page guide for businesses | Pair | A stranger can follow the README and the guide to a working quote | `README.md`, `docs/user-guide.md`, `docs/decisions/` |
 | S3-6 | If ahead: follow-up reminders (3 or 6 months) as a list on Today | Pair | A completed job can set a follow-up that appears when due | Update `docs/ui.md` and `docs/database.md` |
+| S3-7 | Email sender: buy a domain, connect an email service to Supabase, raise the email limit. Supabase's built-in email only reaches our own team, about 2 an hour, on every plan | Dev A | Someone outside our Supabase organization gets a sign-in email and signs in | `docs/runbook.md` |
 
 **Release:** once pilot feedback has been triaged. Anything bigger than a small fix goes on the later list.
 

@@ -1,4 +1,4 @@
-# Detailing app (working name)
+# Detaily
 
 Installable, mobile-first web app for small mobile auto-detailing businesses (a few jobs here and there).
 Core loop: quote -> send -> customer approves -> schedule -> do the job with photos -> get paid -> receipt.
@@ -20,7 +20,7 @@ Built to be lightweight and low-cost, and usable by a business with no help from
 Follow-up reminders (3 or 6 months) - first thing after the vital features; offline photo queue (save locally, upload later, retry on foreground, "not uploaded" badge, persistent storage); paste-to-quote with an LLM plus an evaluation set (the LLM only fills the quote inputs, core sets all prices); calendar download or feed; customer picks a time slot on the quote; deposits and card payments; mileage log and expense receipts with OCR; weather reschedule text; client merge and fleet accounts; crew and multiple workers (an assigned worker column already exists); other trades via presets; Shopify integration; Web Push; generated API docs, changelog automation, property tests; scheduled photo cleanup (keep 1 year); move photo storage to Cloudflare R2 if cost grows.
 
 ## Stack
-React + TypeScript + Vite + Tailwind, hosted on Cloudflare Pages.
+React + TypeScript + Vite + Tailwind, hosted on Cloudflare as a Worker with static files.
 Supabase: magic-link Auth, Postgres with row rules per business, private Storage bucket, one small Hono API in an Edge Function.
 Vitest, GitHub Actions CI, Sentry for errors.
 Environments: local Supabase (daily work), dev (free test project in its own org), prod (own org, upgrade to Pro before real users).
@@ -41,8 +41,11 @@ Git: `main` = prod, `dev` = integration, task branches like `s1-3-pricing-module
 
 ## Build order
 Prep (P1-P5), then Stretch 1 (schema, pricing module, quote builder, public quote link), Stretch 2 (jobs, photos, paid, receipt, clients), Stretch 3 (install, polish, pilot, docs).
-Task IDs P1-P5, S1-1 to S1-13, S2-1 to S2-11, S3-1 to S3-6 are in `docs/planning/build-plan.md`. Product scope and cut order are in `docs/planning/roadmap.md`.
+Task IDs P1-P5, S1-1 to S1-13, S2-1 to S2-11, S3-1 to S3-7 are in `docs/planning/How We Build It — Stack, Access and Task Plan/How We Build It — Stack, Access and Task Plan.md`. Product scope and cut order are in `docs/planning/Detailing App — Jan 6 Launch Roadmap.md`. Decisions are in `docs/decisions/`.
 If time runs short, cut in this order: repeat-last-job, client history detail, customer re-approval on site (keep "approved verbally").
 
 ## Status
-P1 done (GitHub repo, Supabase prod project in the West Coast region). P2 (repo scaffold) in progress.
+P1: accounts exist; confirm both developers can open Supabase and Cloudflare, and `CONTRIBUTING.md` isn't written.
+P2 done. P3: deployed; local Supabase still to be checked on the second laptop.
+P4: sign-in works online on one phone; the code is in PR #4. P5: in progress.
+Next: S1-1 (database schema).
