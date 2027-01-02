@@ -23,6 +23,12 @@ select results_eq(
   $$select price_type::text, count(*), sum(price_cents) from public.add_ons where business_id = 'a0000000-0000-0000-0000-000000000000' group by price_type order by price_type$$,
   $$values ('fixed', 10::bigint, 64700::bigint), ('per_unit', 1::bigint, 5000::bigint), ('starting_at', 2::bigint, 15000::bigint)$$,
   'the default add-ons have the right prices and price types');
+select results_eq(
+  $$select name, included_lines from public.packages where business_id = 'a0000000-0000-0000-0000-000000000000' and name in ('Exterior Detail', 'Signature Detail') order by name$$,
+  $$values
+    ('Exterior Detail', array['Foam pre-soak and hand wash; wheels, tires and wheel wells', 'Bug, road grime, iron and fallout removal', 'Clay bar paint decontamination', 'Exterior glass, trim and tire dressing', 'Premium paint sealant and final inspection']),
+    ('Signature Detail', array['Thorough interior vacuum, seats, mats and trunk', 'Dash, console, panels, vents, cracks and crevices', 'Interior trim protected; interior glass cleaned', 'Foam wash, detailed wheels, tires and wheel wells', 'Bug and grime removal, premium paint sealant and tire dressing', 'Steam cleaning, extraction, heavy stains and excessive pet hair cost extra'])$$,
+  'the default packages say what''s included');
 select throws_ok($$select public.load_default_menu('a0000000-0000-0000-0000-000000000000')$$, '23505', null, 'the default menu can''t be loaded twice');
 select ok(not has_function_privilege('anon', 'public.load_default_menu(uuid)', 'execute'), 'signed-out visitors can''t load a menu');
 
