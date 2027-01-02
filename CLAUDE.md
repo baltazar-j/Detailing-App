@@ -6,9 +6,9 @@ Built to be lightweight and low-cost, and usable by a business with no help from
 
 ## Scope: vital features (the first release)
 1. Sign-in and business setup: magic-link login; business name, phone, e-Transfer email; optional tax rate (off by default).
-2. Editable price catalog: packages priced by vehicle size class, condition tiers, add-ons; pre-loaded with a detailing starter set.
-3. Quote builder: client by phone, vehicle and size class, package, condition tier, add-ons, editable price on every line, discount line, live total.
-4. Public quote link with Approve: itemized invoice-style view or a one-line "package for car" summary; customer toggles add-ons, approves, sees e-Transfer instructions.
+2. Editable price catalog: categories of packages and add-ons; packages have a price, duration and "What's included" list, priced by the business's own vehicle sizes; pre-loaded with a default menu.
+3. Quote builder: client by phone, vehicle and size, package, add-ons, custom lines, editable price on every line, discount or extra charge at the end, live total.
+4. Public quote link with Approve: itemized invoice-style view or a one-line "package for car" summary; customer approves (only the detailer changes add-ons), sees e-Transfer instructions.
 5. Edit quote on site: a change creates a new quote version (old one kept); customer re-approves or the operator marks it approved verbally; can attach a Before photo.
 6. Jobs and Today screen: schedule date and time from an approved quote; today and upcoming lists; status scheduled -> in progress -> done -> paid; Navigate and "On my way" text buttons.
 7. Before and After photos: simple online upload with capture time recorded, retry on failure.
@@ -32,7 +32,7 @@ Git: `main` = prod, `dev` = integration, task branches like `s1-3-pricing-module
 - `src/data` is the only place that imports supabase-js (enforce with a lint rule).
 - No business logic in SQL triggers or row rules; row rules only control access.
 - Sent quotes are snapshots. Catalog changes never alter them.
-- Pricing: package price by vehicle size class + condition tier (operator can set a custom price) + add-ons. Every line is editable, plus a discount line. Tax is optional.
+- Pricing: package price by vehicle size (each business edits its own list, up to 100) + add-ons (fixed, starting at, or per unit). Heavy dirt and pet hair are add-ons; there are no condition tiers. A missing price is never $0. Every line is editable, plus one adjustment at the end: a discount or an extra charge. Tax is optional.
 - Public quote and receipt pages use long random tokens (128 bits or more) and rate limits. The server recalculates totals before locking an approval.
 - Photos: private bucket, path `business_id/job_id/photo-id.jpg` plus a thumbnail. Access is limited to the business through the memberships table. Expiring signed links only.
 - Slow phones: initial JS under about 200 KB compressed, code-split screens, no UI kit or animation library, photos about 250 KB plus a thumbnail of about 20 KB, lists load 20 rows at a time.
@@ -47,5 +47,5 @@ If time runs short, cut in this order: repeat-last-job, client history detail, c
 ## Status
 P1: accounts exist; confirm both developers can open Supabase and Cloudflare, and `CONTRIBUTING.md` isn't written.
 P2 done. P3: deployed; local Supabase still to be checked on the second laptop.
-P4: sign-in works online on one phone; the code is in PR #4. P5: in progress.
-Next: S1-1 (database schema).
+P4: sign-in works online on one phone; the second developer still has to try it. P5 done.
+S1-1 done. Next: S1-2 (row rules), then S1-6 (data layer). S1-5 (app shell) can start any time.
