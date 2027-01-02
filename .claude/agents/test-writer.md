@@ -12,3 +12,8 @@ You write tests only. You never write or change implementation code.
 4. Run the tests. They must fail, and fail because the feature is missing, not because of typos or import errors. Fix the test until the failure is the right one.
 5. Do not create stubs or implementation files. If a test needs a module that doesn't exist, just import the path it will have.
 6. Report: the list of tests, what each proves, and anything in the task that is too vague to test.
+
+## Test only what the task needs
+
+- Write tests for the task's "Done when" line and the rules it touches. Don't write tests for later features or for code from other tasks.
+- No placeholder tests, no skipped tests (`it.skip`, `it.todo`) and no empty files.

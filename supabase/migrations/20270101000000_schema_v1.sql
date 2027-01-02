@@ -266,10 +266,23 @@ begin
   insert into public.menu_categories (business_id, name, sort_order)
     values (target_business_id, 'Add-ons', 2) returning id into add_ons_category;
 
-  insert into public.packages (business_id, category_id, name, sort_order) values
-    (target_business_id, packages_category, 'Exterior Detail', 1),
-    (target_business_id, packages_category, 'Signature Detail', 2),
-    (target_business_id, packages_category, 'Supreme Detail', 3);
+  insert into public.packages (business_id, category_id, name, included_lines, sort_order) values
+    (target_business_id, packages_category, 'Exterior Detail', array[
+      'Foam pre-soak and hand wash; wheels, tires and wheel wells',
+      'Bug, road grime, iron and fallout removal',
+      'Clay bar paint decontamination',
+      'Exterior glass, trim and tire dressing',
+      'Premium paint sealant and final inspection'
+    ], 1),
+    (target_business_id, packages_category, 'Signature Detail', array[
+      'Thorough interior vacuum, seats, mats and trunk',
+      'Dash, console, panels, vents, cracks and crevices',
+      'Interior trim protected; interior glass cleaned',
+      'Foam wash, detailed wheels, tires and wheel wells',
+      'Bug and grime removal, premium paint sealant and tire dressing',
+      'Steam cleaning, extraction, heavy stains and excessive pet hair cost extra'
+    ], 2),
+    (target_business_id, packages_category, 'Supreme Detail', '{}', 3);
 
   insert into public.package_prices
     (business_id, package_id, vehicle_size_id, price_cents, duration_minutes)
