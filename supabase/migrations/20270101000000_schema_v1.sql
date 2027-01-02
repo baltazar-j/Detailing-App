@@ -296,11 +296,13 @@ begin
       'Steam cleaning, extraction, heavy stains and excessive pet hair cost extra'
     ]);
 
-  -- Interior Deep Clean has no prices yet, so each business sets its own.
   insert into public.package_prices
     (business_id, package_id, vehicle_size_id, price_cents, duration_minutes)
   select target_business_id, p.id, s.id, v.price_cents, v.duration_minutes
   from (values
+    (interior, 1, 25900, 150),
+    (interior, 2, 29900, 180),
+    (interior, 3, 32900, 210),
     (exterior, 1, 22900, 120),
     (exterior, 2, 27900, 150),
     (exterior, 3, 32900, 180),

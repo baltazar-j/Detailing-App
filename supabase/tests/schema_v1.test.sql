@@ -16,11 +16,11 @@ select results_eq(
     left join public.vehicle_sizes s on s.id = pp.vehicle_size_id
     where c.business_id = 'a0000000-0000-0000-0000-000000000000'
     group by c.id, p.id order by c.sort_order$$,
-  $$values ('Interior', 'Interior Deep Clean', array[null::integer], array[null::integer]),
+  $$values ('Interior', 'Interior Deep Clean', array[25900, 29900, 32900], array[150, 180, 210]),
            ('Exterior', 'Wash & Clay Bar Treatment', array[22900, 27900, 32900], array[120, 150, 180]),
            ('Interior & Exterior', 'Interior & Exterior Detail', array[32900, 37900, 41900], array[180, 210, 260]),
            ('Add-ons', null, array[null::integer], array[null::integer])$$,
-  'each default category has the right package, and Interior Deep Clean is not priced yet');
+  'each default category has the right package, prices and durations');
 select results_eq(
   $$select price_type::text, count(*), sum(price_cents) from public.add_ons where business_id = 'a0000000-0000-0000-0000-000000000000' group by price_type order by price_type$$,
   $$values ('fixed', 10::bigint, 64700::bigint), ('per_unit', 1::bigint, 5000::bigint), ('starting_at', 2::bigint, 15000::bigint)$$,

@@ -657,9 +657,10 @@ select results_eq($$
 $$, $$
   values
     ('Interior & Exterior Detail', 1, 32900, 180), ('Interior & Exterior Detail', 2, 37900, 210), ('Interior & Exterior Detail', 3, 41900, 260),
+    ('Interior Deep Clean', 1, 25900, 150), ('Interior Deep Clean', 2, 29900, 180), ('Interior Deep Clean', 3, 32900, 210),
     ('Wash & Clay Bar Treatment', 1, 22900, 120), ('Wash & Clay Bar Treatment', 2, 27900, 150), ('Wash & Clay Bar Treatment', 3, 32900, 180)
 $$,
-  'The default packages have the right prices and durations, and Interior Deep Clean is not priced yet');
+  'The default packages have the right price and duration for every size');
 
 select results_eq($$
   select a.name::text, a.price_type::text, a.price_cents
@@ -709,6 +710,7 @@ select results_eq($$
 $$, $$
   values
     ('Interior & Exterior Detail', 1, 32900, 180), ('Interior & Exterior Detail', 2, 37900, 210), ('Interior & Exterior Detail', 3, 41900, 260),
+    ('Interior Deep Clean', 1, 25900, 150), ('Interior Deep Clean', 2, 29900, 180), ('Interior Deep Clean', 3, 32900, 210),
     ('Wash & Clay Bar Treatment', 1, 22900, 120), ('Wash & Clay Bar Treatment', 2, 27900, 150), ('Wash & Clay Bar Treatment', 3, 32900, 180)
 $$,
   'One business''s edits do not change another business''s packages');
@@ -753,6 +755,7 @@ select results_eq($$
 $$, $$
   values
     ('Interior & Exterior Detail', 1, 32900, 180), ('Interior & Exterior Detail', 2, 37900, 210), ('Interior & Exterior Detail', 3, 41900, 260),
+    ('Interior Deep Clean', 1, 25900, 150), ('Interior Deep Clean', 2, 29900, 180), ('Interior Deep Clean', 3, 32900, 210),
     ('Wash & Clay Bar Treatment', 1, 22900, 120), ('Wash & Clay Bar Treatment', 2, 27900, 150), ('Wash & Clay Bar Treatment', 3, 32900, 180)
 $$,
   'A business that joins later still gets the original default packages');
