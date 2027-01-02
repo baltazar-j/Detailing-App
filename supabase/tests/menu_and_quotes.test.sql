@@ -5,7 +5,7 @@
 
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(121);
+select plan(117);
 set constraints all immediate;
 
 -- --------------------------------------------------------------------------
@@ -966,10 +966,10 @@ $$, '23503', null,
   'Deleting a vehicle size that is on a quote is rejected, though hiding it was accepted');
 
 -- --------------------------------------------------------------------------
--- Until S1-2 adds access rules, app users can read and write nothing
+-- Signed-out visitors can read and write nothing, and no app user can empty a table or load a menu
 -- --------------------------------------------------------------------------
 
--- S1-2 will replace the signed-in half of this section with per-business access tests.
+-- What signed-in users can read and change is tested in row_rules.test.sql.
 -- Tries a statement as a role, undoes it, and says what happened: 'refused', or 'done' and the row count.
 create function pg_temp.attempt(as_role text, statement text) returns text language plpgsql as $$
 declare
@@ -1038,26 +1038,6 @@ select is(
   (select string_agg(name, ', ') from app_tables where pg_temp.attempt('postgres', 'update public.' || name || case name when 'businesses' then ' set name = name' else ' set business_id = business_id' end) in ('refused', 'done 0')),
   null,
   'Check of the checks: with full access every table can be edited');
-
-select is(
-  (select string_agg(name, ', ') from app_tables where pg_temp.attempt('authenticated', 'select 1 from public.' || name || ' limit 1') not in ('refused', 'done 0')),
-  null,
-  'A signed-in owner cannot read any table');
-
-select is(
-  (select string_agg(name, ', ') from app_tables where pg_temp.attempt('authenticated', add_row) <> 'refused'),
-  null,
-  'A signed-in owner cannot add a row to any table');
-
-select is(
-  (select string_agg(name, ', ') from app_tables where pg_temp.attempt('authenticated', 'update public.' || name || case name when 'businesses' then ' set name = name' else ' set business_id = business_id' end) not in ('refused', 'done 0')),
-  null,
-  'A signed-in owner cannot edit any table');
-
-select is(
-  (select string_agg(name, ', ') from app_tables where pg_temp.attempt('authenticated', 'delete from public.' || name) not in ('refused', 'done 0')),
-  null,
-  'A signed-in owner cannot delete from any table');
 
 select is(
   pg_temp.attempt('authenticated', 'truncate public.quote_lines'),
